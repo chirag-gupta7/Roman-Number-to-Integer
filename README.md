@@ -11,7 +11,11 @@ A simple Python program that converts Roman numerals to their corresponding inte
 
 ## Usage
 
-Run the program:
+Run the examples from the folder containing `roman_numeral.py`. No dependency
+installation is needed. If your Python command is `python3` rather than
+`python`, use that command instead.
+
+### Interactive prompt
 
 ```bash
 python roman_numeral.py
@@ -23,6 +27,34 @@ Enter a Roman numeral when prompted:
 Enter the roman numerals you want to convert: XIV
 The roman numerals you entered translates to: 14!
 ```
+
+### Pass a value without typing at the prompt
+
+The program reads from standard input. For example, on Bash or another
+POSIX shell:
+
+```bash
+printf '%s\n' mcmxciv | python roman_numeral.py
+```
+
+In PowerShell:
+
+```powershell
+'mcmxciv' | python roman_numeral.py
+```
+
+Both print the conversion result `1994` after the prompt.
+
+### Use the converter from Python
+
+```python
+from roman_numeral import roman_to_int
+
+print(roman_to_int("mcmxciv"))  # 1994
+print(roman_to_int("XLII"))     # 42
+```
+
+Importing the function does not start the prompt.
 
 ## Roman Numeral Rules
 
